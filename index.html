@@ -1,0 +1,893 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111329" />
+    <title>For Teja | A Birthday Surprise</title>
+    <style>
+      :root {
+        --bg: #101329;
+        --panel: rgba(255, 255, 255, 0.09);
+        --lav: #d8c4ff;
+        --gold: #ffd98a;
+        --pink: #ffb8d0;
+        --white: #fff;
+        --muted: #c8c7dc;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        min-height: 100vh;
+        background:
+          radial-gradient(circle at 20% 15%, #34265e 0, transparent 32%),
+          radial-gradient(circle at 85% 75%, #45284e 0, transparent 30%),
+          linear-gradient(135deg, #0c1025, #191630 55%, #101329);
+        color: var(--white);
+        font-family:
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          sans-serif;
+        overflow-x: hidden;
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+        border: 0;
+      }
+      #starfield {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 0;
+      }
+      .star {
+        position: absolute;
+        color: #fff2bf;
+        animation: twinkle 2.4s infinite alternate;
+        opacity: 0.35;
+      }
+      @keyframes twinkle {
+        to {
+          opacity: 1;
+          transform: scale(1.5);
+        }
+      }
+      main {
+        position: relative;
+        z-index: 1;
+      }
+      .screen {
+        min-height: 100vh;
+        padding: 76px 20px 60px;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+      .screen.active {
+        display: flex;
+        animation: fadein 0.7s ease;
+      }
+      @keyframes fadein {
+        from {
+          opacity: 0;
+          transform: translateY(15px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .wrap {
+        width: min(900px, 100%);
+        margin: auto;
+      }
+      .eyebrow {
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: var(--lav);
+        font-size: 0.75rem;
+        font-weight: 700;
+        margin-bottom: 18px;
+      }
+      h1 {
+        font-size: clamp(2.7rem, 8vw, 5.8rem);
+        line-height: 1.04;
+        letter-spacing: -2px;
+        text-shadow: 0 0 35px #b99aff55;
+      }
+      h2 {
+        font-size: clamp(2rem, 5vw, 3.4rem);
+        margin-bottom: 15px;
+      }
+      h3 {
+        font-size: 1.25rem;
+        margin-bottom: 9px;
+      }
+      .gradient {
+        background: linear-gradient(90deg, #fff, #d7c1ff, #ffd98a);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .sub {
+        max-width: 620px;
+        margin: 20px auto;
+        color: var(--muted);
+        font-size: 1.05rem;
+        line-height: 1.8;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 14px 25px;
+        border-radius: 999px;
+        background: linear-gradient(100deg, #8c69dc, #bd8cf5);
+        color: white;
+        font-weight: 800;
+        box-shadow: 0 10px 30px #9771dc40;
+        transition: 0.2s;
+        margin: 8px;
+      }
+      .btn:hover {
+        transform: translateY(-3px) scale(1.02);
+        box-shadow: 0 14px 35px #b18cff70;
+      }
+      .btn.secondary {
+        background: #ffffff12;
+        border: 1px solid #ffffff35;
+        box-shadow: none;
+      }
+      .gift {
+        font-size: clamp(6rem, 18vw, 10rem);
+        margin: 15px auto;
+        filter: drop-shadow(0 12px 25px #c39aff55);
+        animation: bob 2s ease-in-out infinite;
+        cursor: pointer;
+        display: inline-block;
+      }
+      @keyframes bob {
+        50% {
+          transform: translateY(-15px) rotate(4deg);
+        }
+      }
+      .panel {
+        background: var(--panel);
+        border: 1px solid #ffffff24;
+        border-radius: 26px;
+        padding: clamp(22px, 5vw, 38px);
+        backdrop-filter: blur(12px);
+        box-shadow: 0 20px 70px #0003;
+      }
+      .navline {
+        position: fixed;
+        z-index: 5;
+        top: 0;
+        left: 0;
+        right: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 20px;
+        background: #0c1025b8;
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid #ffffff16;
+      }
+      .brand {
+        font-weight: 900;
+        letter-spacing: 1px;
+        color: var(--lav);
+      }
+      .progress {
+        height: 5px;
+        width: min(220px, 35vw);
+        background: #ffffff20;
+        border-radius: 9px;
+        overflow: hidden;
+      }
+      .progress span {
+        display: block;
+        height: 100%;
+        width: 20%;
+        background: linear-gradient(90deg, #a986ff, #ffd98a);
+        transition: width 0.4s;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin: 30px 0;
+      }
+      .memory {
+        padding: 23px 18px;
+        text-align: left;
+        min-height: 190px;
+        cursor: pointer;
+        transition: 0.25s;
+      }
+      .memory:hover {
+        transform: translateY(-7px);
+        border-color: #d8c4ff88;
+      }
+      .memory .emoji {
+        font-size: 2.3rem;
+        margin-bottom: 15px;
+      }
+      .memory p {
+        color: var(--muted);
+        line-height: 1.6;
+        font-size: 0.94rem;
+      }
+      .reveal {
+        display: none;
+        margin-top: 13px;
+        color: var(--gold);
+        line-height: 1.6;
+      }
+      .memory.open .reveal {
+        display: block;
+      }
+      .quizbox {
+        max-width: 650px;
+        margin: 25px auto;
+        text-align: left;
+      }
+      .quizmeta {
+        display: flex;
+        justify-content: space-between;
+        color: var(--muted);
+        font-size: 0.9rem;
+        margin-bottom: 12px;
+      }
+      .qbar {
+        height: 7px;
+        background: #ffffff20;
+        border-radius: 9px;
+        overflow: hidden;
+        margin-bottom: 25px;
+      }
+      .qbar span {
+        display: block;
+        height: 100%;
+        width: 0;
+        background: linear-gradient(90deg, #a986ff, #ffd98a);
+        transition: 0.3s;
+      }
+      #question {
+        font-size: 1.3rem;
+        margin-bottom: 20px;
+      }
+      .answers {
+        display: grid;
+        gap: 11px;
+      }
+      .answer {
+        padding: 14px 17px;
+        text-align: left;
+        border-radius: 14px;
+        color: white;
+        background: #ffffff12;
+        border: 1px solid #ffffff22;
+        transition: 0.2s;
+      }
+      .answer:hover:not(:disabled) {
+        background: #a986ff30;
+        border-color: #c7a8ff;
+      }
+      .answer.correct {
+        background: #287d5c66;
+        border-color: #69d6a6;
+      }
+      .answer.wrong {
+        background: #a33d5866;
+        border-color: #ff8da8;
+      }
+      #feedback {
+        min-height: 28px;
+        margin-top: 15px;
+        color: var(--gold);
+      }
+      .cake {
+        font-size: 6rem;
+        margin: 12px;
+      }
+      .cake-art {
+        width: 230px;
+        margin: 25px auto 15px;
+        position: relative;
+        height: 180px;
+      }
+      .layer {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        border-radius: 14px 14px 22px 22px;
+        background: linear-gradient(90deg, #d98ba8, #ffd4dc, #c86e99);
+        box-shadow:
+          inset 0 -9px #9e4f7a55,
+          0 10px 25px #0003;
+      }
+      .layer.bottom {
+        width: 220px;
+        height: 65px;
+        bottom: 0;
+      }
+      .layer.top {
+        width: 175px;
+        height: 55px;
+        bottom: 58px;
+        background: linear-gradient(90deg, #8d73ce, #d4baff, #8d73ce);
+      }
+      .icing {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 104px;
+        width: 175px;
+        height: 17px;
+        border-radius: 50%;
+        background: #fff0f5;
+      }
+      .candle {
+        position: absolute;
+        bottom: 158px;
+        width: 10px;
+        height: 35px;
+        background: repeating-linear-gradient(
+          0deg,
+          #fff 0 7px,
+          #e7a6d0 7px 14px
+        );
+        border-radius: 4px;
+      }
+      .candle:nth-of-type(4) {
+        left: calc(50% - 32px);
+      }
+      .candle:nth-of-type(5) {
+        left: calc(50% - 5px);
+      }
+      .candle:nth-of-type(6) {
+        left: calc(50% + 22px);
+      }
+      .flame {
+        position: absolute;
+        top: -17px;
+        left: 1px;
+        width: 9px;
+        height: 15px;
+        background: radial-gradient(
+          ellipse at 50% 70%,
+          #fff9ad 0 20%,
+          #ffb43d 55%,
+          #ff6d39 80%
+        );
+        border-radius: 50% 50% 50% 0;
+        transform: rotate(-45deg);
+        animation: flicker 0.45s infinite alternate;
+        filter: drop-shadow(0 0 8px #ffb43d);
+      }
+      @keyframes flicker {
+        to {
+          transform: rotate(-38deg) scale(0.8);
+        }
+      }
+      .blown .flame {
+        display: none;
+      }
+      .envelope {
+        font-size: 6rem;
+        cursor: pointer;
+        display: inline-block;
+        animation: bob 2s infinite;
+      }
+      .letter {
+        display: none;
+        text-align: left;
+        max-width: 650px;
+        margin: 22px auto;
+        line-height: 1.9;
+        color: #f2eaff;
+        white-space: pre-line;
+      }
+      .letter.show {
+        display: block;
+        animation: fadein 0.8s;
+      }
+      .letter strong {
+        color: var(--gold);
+      }
+      #toast {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #292346;
+        padding: 12px 18px;
+        border: 1px solid #ffffff30;
+        border-radius: 30px;
+        display: none;
+        z-index: 10;
+      }
+      .confetti {
+        position: fixed;
+        top: -20px;
+        z-index: 9;
+        pointer-events: none;
+        animation: fall linear forwards;
+      }
+      @keyframes fall {
+        to {
+          transform: translateY(110vh) rotate(720deg);
+          opacity: 0;
+        }
+      }
+      footer {
+        color: #a9a5c3;
+        font-size: 0.8rem;
+        margin-top: 30px;
+      }
+      @media (max-width: 700px) {
+        .cards {
+          grid-template-columns: 1fr;
+        }
+        .memory {
+          min-height: 0;
+        }
+        .navline {
+          padding: 12px 15px;
+        }
+        .screen {
+          padding-top: 85px;
+        }
+        .sub {
+          font-size: 0.98rem;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          scroll-behavior: auto !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="starfield"></div>
+    <header class="navline">
+      <div class="brand">✦ FOR TEJA</div>
+      <div class="progress" aria-label="Journey progress">
+        <span id="progressFill"></span>
+      </div>
+      <div id="stepLabel">1 / 5</div>
+    </header>
+    <main>
+      <section class="screen active" id="welcome">
+        <div class="wrap">
+          <p class="eyebrow">✦ A LITTLE SURPRISE FOR YOU ✦</p>
+          <h1>Hey, <span class="gradient">Teja!</span> 🎉</h1>
+          <h2>It's your special day</h2>
+          <p class="sub">
+            Someone from your school days has prepared a little surprise for
+            you. Ready to unlock it?
+          </p>
+          <div
+            class="gift"
+            id="gift"
+            role="button"
+            tabindex="0"
+            aria-label="Open the gift"
+          >
+            🎁
+          </div>
+          <div>
+            <button class="btn" id="openGift">OPEN YOUR SURPRISE ✨</button>
+          </div>
+          <p class="sub">A little birthday journey made with friendship. 💜</p>
+        </div>
+      </section>
+
+      <section class="screen" id="memories">
+        <div class="wrap">
+          <p class="eyebrow">CHAPTER 02 · A LITTLE APPRECIATION</p>
+          <h2>
+            A few things worth celebrating <span class="gradient">💜</span>
+          </h2>
+          <p class="sub">
+            Tap each card to reveal a little birthday note. No old stories
+            needed—just a few genuine wishes.
+          </p>
+          <div class="cards">
+            <article class="panel memory">
+              <div class="emoji">🎂</div>
+              <h3>Your Special Day</h3>
+              <p>Today is all about celebrating you.</p>
+              <div class="reveal">
+                I hope your birthday is filled with happiness, smiles and all
+                your favourite things. 💜
+              </div>
+            </article>
+            <article class="panel memory">
+              <div class="emoji">💌</div>
+              <h3>A Thoughtful Habit</h3>
+              <p>You remember to wish me every year.</p>
+              <div class="reveal">
+                Thank you for remembering my birthdays and making me feel
+                special. I wanted to return that happiness today. ❤️
+              </div>
+            </article>
+            <article class="panel memory">
+              <div class="emoji">🏫</div>
+              <h3>From 10th Class</h3>
+              <p>One chapter of life we share.</p>
+              <div class="reveal">
+                It's nice that our paths crossed during our school days. Wishing
+                you many more good chapters ahead. ✨
+              </div>
+            </article>
+            <article class="panel memory">
+              <div class="emoji">🌻</div>
+              <h3>Keep Smiling</h3>
+              <p>A little reminder for the year ahead.</p>
+              <div class="reveal">
+                May you always find reasons to smile, people who support you and
+                opportunities that make you grow.
+              </div>
+            </article>
+            <article class="panel memory">
+              <div class="emoji">🚀</div>
+              <h3>Big Dreams</h3>
+              <p>There are so many things waiting for you.</p>
+              <div class="reveal">
+                Keep working towards your dreams. I hope this year brings you
+                closer to everything you want to achieve.
+              </div>
+            </article>
+            <article class="panel memory">
+              <div class="emoji">🥳</div>
+              <h3>More Birthdays Ahead</h3>
+              <p>Here's to many more celebrations.</p>
+              <div class="reveal">
+                Wishing you countless happy moments, new experiences and many
+                more birthdays worth celebrating!
+              </div>
+            </article>
+          </div>
+          <button class="btn" data-next="quiz">NEXT: FRIENDSHIP QUIZ →</button>
+        </div>
+      </section>
+
+      <section class="screen" id="quiz">
+        <div class="wrap">
+          <p class="eyebrow">CHAPTER 03 · A LITTLE BIRTHDAY QUIZ</p>
+          <h2>
+            Let's See do you remember me or not?
+            <span class="gradient">🎯</span>
+          </h2>
+          <p class="sub">
+            No tricky personal-memory questions—just a few fun birthday
+            questions!
+          </p>
+          <div class="panel quizbox" id="quizPanel">
+            <div class="quizmeta">
+              <span id="qCount">Question 1 of 5</span
+              ><span id="scoreText">Score: 0</span>
+            </div>
+            <div class="qbar"><span id="qProgress"></span></div>
+            <h3 id="question">Which class did we share?</h3>
+            <div class="answers" id="answers"></div>
+            <div id="feedback" aria-live="polite"></div>
+            <button class="btn" id="nextQuestion" disabled>
+              NEXT QUESTION →
+            </button>
+          </div>
+          <div id="quizResult" class="panel" style="display: none">
+            <h2 id="resultTitle">Great job!</h2>
+            <p class="sub" id="resultMessage"></p>
+            <button class="btn" id="restartQuiz">TRY AGAIN ↻</button>
+            <button class="btn secondary" data-next="cake">CONTINUE →</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="cake">
+        <div class="wrap">
+          <p class="eyebrow">CHAPTER 04 · MAKE A WISH</p>
+          <h2>Make a wish, <span class="gradient">Teja!</span> 🎂</h2>
+          <p class="sub">
+            Close your eyes, make a wish and tap the button to blow out the
+            candles.
+          </p>
+          <div class="panel">
+            <div class="cake-art" id="cakeArt">
+              <div class="candle"><i class="flame"></i></div>
+              <div class="candle"><i class="flame"></i></div>
+              <div class="candle"><i class="flame"></i></div>
+              <div class="icing"></div>
+              <div class="layer top"></div>
+              <div class="layer bottom"></div>
+            </div>
+            <h3 id="wishText">Your birthday wish is waiting! ✨</h3>
+            <button class="btn" id="blow">BLOW OUT THE CANDLES 🌬️</button>
+            <button class="btn secondary" id="relight" style="display: none">
+              LIGHT THEM AGAIN
+            </button>
+          </div>
+          <button class="btn" data-next="letter">
+            OPEN YOUR FINAL SURPRISE →
+          </button>
+        </div>
+      </section>
+
+      <section class="screen" id="letter">
+        <div class="wrap">
+          <p class="eyebrow">CHAPTER 05 · FROM THE HEART</p>
+          <h2>A little message for you <span class="gradient">❤️</span></h2>
+          <p class="sub">
+            The last surprise is something I wanted you to read.
+          </p>
+          <div
+            class="envelope"
+            id="envelope"
+            role="button"
+            tabindex="0"
+            aria-label="Open the letter"
+          >
+            💌
+          </div>
+          <p id="envelopeHint" class="sub">
+            Tap the envelope to open your letter.
+          </p>
+          <div class="panel letter" id="letterText">
+            Dear Teja, Happy Birthday! ❤️ It's amazing how some people become
+            part of our memories without even realizing how special those
+            moments are. It's nice to know someone from my 10th-class days who
+            still remembers my birthday every year. Thank you for wishing me on
+            my birthdays and making me feel special. I wanted to make your day
+            special too, with this little surprise. I wish you endless
+            happiness, success, good health and countless reasons to smile. May
+            this new chapter of your life bring you everything you wish for.
+            Keep smiling, keep shining and never stop being yourself! Once
+            again, Happy Birthday, Teja! 🎂 With lots of wishes,
+            <strong>Your Friend ❤️</strong>
+          </div>
+          <button class="btn" id="restartJourney">REPLAY THE SURPRISE ↻</button>
+          <footer>
+            Made with friendship, appreciation and a little bit of magic. ✨
+          </footer>
+        </div>
+      </section>
+    </main>
+    <div id="toast" role="status"></div>
+    <script>
+      // A light-hearted quiz that does not depend on remembering specific incidents.
+      const QUESTIONS = [
+        { q: "What makes me happy?", options: ["Food", "Money"], correct: 0 },
+        {
+          q: "What does i hate the most?",
+          options: ["Exams", "Someone playing with my feeling"],
+          correct: 0,
+        },
+        {
+          q: "what's my bad habit?",
+          options: ["Overthinking Everything", "Shopping too much"],
+          correct: 0,
+        },
+        {
+          q: "What happens when i get angry?",
+          options: [
+            "I stop talking",
+            "I start shouting",
+            "I laugh",
+            "I give long lecture",
+          ],
+          correct: 0,
+        },
+        {
+          q: "If i don't reply you what i am doing?",
+          options: [
+            "Sleeping",
+            "Watching reels",
+            "Ignoring you delibarately",
+            "Thinking about replying",
+          ],
+          correct: 0,
+        },
+      ];
+      const screens = ["welcome", "memories", "quiz", "cake", "letter"];
+      let current = 0,
+        qIndex = 0,
+        score = 0,
+        answered = false;
+      const $ = (id) => document.getElementById(id);
+      function showScreen(name) {
+        screens.forEach((id) => $(id).classList.toggle("active", id === name));
+        current = screens.indexOf(name);
+        $("progressFill").style.width =
+          ((current + 1) / screens.length) * 100 + "%";
+        $("stepLabel").textContent = current + 1 + " / " + screens.length;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      function next(name) {
+        showScreen(name);
+      }
+      document
+        .querySelectorAll("[data-next]")
+        .forEach((b) =>
+          b.addEventListener("click", () => next(b.dataset.next)),
+        );
+      function openGift() {
+        confetti(90);
+        $("gift").textContent = "🎊";
+        setTimeout(() => next("memories"), 650);
+      }
+      $("openGift").addEventListener("click", openGift);
+      $("gift").addEventListener("click", openGift);
+      $("gift").addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openGift();
+        }
+      });
+      document
+        .querySelectorAll(".memory")
+        .forEach((card) =>
+          card.addEventListener("click", () => card.classList.toggle("open")),
+        );
+      function renderQuestion() {
+        answered = false;
+        const item = QUESTIONS[qIndex];
+        $("qCount").textContent =
+          `Question ${qIndex + 1} of ${QUESTIONS.length}`;
+        $("scoreText").textContent = "Score: " + score;
+        $("qProgress").style.width = (qIndex / QUESTIONS.length) * 100 + "%";
+        $("question").textContent = item.q;
+        $("feedback").textContent = "";
+        $("nextQuestion").disabled = true;
+        $("nextQuestion").textContent =
+          qIndex === QUESTIONS.length - 1
+            ? "SEE MY SCORE →"
+            : "NEXT QUESTION →";
+        $("answers").innerHTML = "";
+        item.options.forEach((option, index) => {
+          const b = document.createElement("button");
+          b.className = "answer";
+          b.textContent = option;
+          b.addEventListener("click", () => chooseAnswer(index, b));
+          $("answers").appendChild(b);
+        });
+      }
+      function chooseAnswer(index, button) {
+        if (answered) return;
+        answered = true;
+        const item = QUESTIONS[qIndex],
+          buttons = [...$("answers").children];
+        buttons.forEach((b, i) => {
+          b.disabled = true;
+          if (i === item.correct) b.classList.add("correct");
+        });
+        if (index === item.correct) {
+          score++;
+          $("feedback").textContent = "Correct! Nice one! 🎉";
+        } else {
+          button.classList.add("wrong");
+          $("feedback").textContent =
+            "Not quite! The correct answer is: " + item.options[item.correct];
+        }
+        $("scoreText").textContent = "Score: " + score;
+        $("qProgress").style.width =
+          ((qIndex + 1) / QUESTIONS.length) * 100 + "%";
+        $("nextQuestion").disabled = false;
+      }
+      $("nextQuestion").addEventListener("click", () => {
+        if (!answered) return;
+        if (qIndex < QUESTIONS.length - 1) {
+          qIndex++;
+          renderQuestion();
+        } else {
+          $("quizPanel").style.display = "none";
+          $("quizResult").style.display = "block";
+          $("resultTitle").textContent =
+            score === QUESTIONS.length
+              ? "Memory master! 🏆"
+              : score >= 3
+                ? "Great memories! ❤️"
+                : "School memories never get old! 😂";
+          $("resultMessage").textContent =
+            `You scored ${score} out of ${QUESTIONS.length}. No matter the score, the best part is the memories we made!`;
+          confetti(65);
+        }
+      });
+      $("restartQuiz").addEventListener("click", () => {
+        qIndex = 0;
+        score = 0;
+        $("quizPanel").style.display = "block";
+        $("quizResult").style.display = "none";
+        renderQuestion();
+      });
+      renderQuestion();
+      $("blow").addEventListener("click", () => {
+        $("cakeArt").classList.add("blown");
+        $("wishText").textContent = "May all your dreams come true! ✨";
+        $("blow").style.display = "none";
+        $("relight").style.display = "inline-flex";
+        confetti(100);
+      });
+      $("relight").addEventListener("click", () => {
+        $("cakeArt").classList.remove("blown");
+        $("wishText").textContent = "Your birthday wish is waiting! ✨";
+        $("blow").style.display = "inline-flex";
+        $("relight").style.display = "none";
+      });
+      function openLetter() {
+        $("letterText").classList.add("show");
+        $("envelope").textContent = "💖";
+        $("envelopeHint").textContent = "A little message, just for you.";
+        confetti(55);
+      }
+      $("envelope").addEventListener("click", openLetter);
+      $("envelope").addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openLetter();
+        }
+      });
+      $("restartJourney").addEventListener("click", () => {
+        $("gift").textContent = "🎁";
+        $("letterText").classList.remove("show");
+        $("envelope").textContent = "💌";
+        $("envelopeHint").textContent = "Tap the envelope to open your letter.";
+        $("cakeArt").classList.remove("blown");
+        $("wishText").textContent = "Your birthday wish is waiting! ✨";
+        $("blow").style.display = "inline-flex";
+        $("relight").style.display = "none";
+        qIndex = 0;
+        score = 0;
+        $("quizPanel").style.display = "block";
+        $("quizResult").style.display = "none";
+        renderQuestion();
+        next("welcome");
+      });
+      function confetti(count = 60) {
+        const symbols = ["✦", "✧", "♥", "★", "●", "🎉"];
+        for (let i = 0; i < count; i++) {
+          const el = document.createElement("span");
+          el.className = "confetti";
+          el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+          el.style.left = Math.random() * 100 + "vw";
+          el.style.color = ["#ffd98a", "#d8c4ff", "#ffb8d0", "#ffffff"][
+            Math.floor(Math.random() * 4)
+          ];
+          el.style.fontSize = 10 + Math.random() * 16 + "px";
+          el.style.animationDuration = 2 + Math.random() * 2.5 + "s";
+          document.body.appendChild(el);
+          el.addEventListener("animationend", () => el.remove());
+        }
+      }
+      for (let i = 0; i < 65; i++) {
+        const s = document.createElement("span");
+        s.className = "star";
+        s.textContent = Math.random() > 0.5 ? "✦" : "·";
+        s.style.left = Math.random() * 100 + "%";
+        s.style.top = Math.random() * 100 + "%";
+        s.style.fontSize = 8 + Math.random() * 15 + "px";
+        s.style.animationDelay = Math.random() * 3 + "s";
+        $("starfield").appendChild(s);
+      }
+    </script>
+  </body>
+</html>
